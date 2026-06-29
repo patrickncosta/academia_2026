@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "academia_2026",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.accessToken) {",
+              "  pm.environment.set('token', json.accessToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@academia.com\",\n  \"senha\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Alunos - Listar",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/alunos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "alunos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planos - Listar",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/planos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "planos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Matriculas - Listar",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/matriculas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "matriculas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Treinos - Por aluno",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/treinos/aluno/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "treinos",
+            "aluno",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Exercicios - Por treino",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/exercicios/treino/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exercicios",
+            "treino",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}
