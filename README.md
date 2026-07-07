@@ -1,6 +1,10 @@
 # academia_2026
 
-API REST para gestao de uma academia, feita com Java 21 e Spring Boot, seguindo a estrutura do projeto `produto1-2026`.
+Trabalho prático da disciplina de Desenvolvimento Back-End, que envolve a criação de uma API REST para gestão de uma academia
+
+## Alunos
+- Kauan Eduardo da Silveira
+- Patrick Nunes Costa
 
 ## Tecnologias
 
@@ -11,7 +15,7 @@ API REST para gestao de uma academia, feita com Java 21 e Spring Boot, seguindo 
 - Spring Security
 - JWT Bearer Token
 - HATEOAS
-- Swagger/OpenAPI
+- Swagger
 - Flyway
 - MySQL
 - H2 para testes
