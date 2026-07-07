@@ -13,9 +13,11 @@ import br.ifmg.academia_2026.repositories.UsuarioRepository;
 import br.ifmg.academia_2026.resources.AlunoResource;
 import br.ifmg.academia_2026.resources.ExercicioResource;
 import br.ifmg.academia_2026.resources.TreinoResource;
+import br.ifmg.academia_2026.service.exception.ErroNoBancoDeDados;
 import br.ifmg.academia_2026.service.exception.NegocioException;
 import br.ifmg.academia_2026.service.exception.RegistroNaoEncontrado;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -76,8 +78,12 @@ public class TreinoService {
     @Transactional
     public void delete(Long id) {
         Treino entity = getEntity(id);
-        entity.setStatus(StatusTreino.INATIVO);
-        treinoRepository.save(entity);
+        try {
+            treinoRepository.delete(entity);
+            treinoRepository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new ErroNoBancoDeDados("Nao foi possivel excluir o treino porque existem exercicios vinculados");
+        }
     }
 
     @Transactional
@@ -124,7 +130,7 @@ public class TreinoService {
                 .add(linkTo(methodOn(TreinoResource.class).treino(dto.getId())).withSelfRel())
                 .add(linkTo(methodOn(TreinoResource.class).treinos(Pageable.unpaged())).withRel("todos os treinos"))
                 .add(linkTo(methodOn(TreinoResource.class).update(dto.getId(), null)).withRel("atualizar treino"))
-                .add(linkTo(methodOn(TreinoResource.class).delete(dto.getId())).withRel("inativar treino"))
+                .add(linkTo(methodOn(TreinoResource.class).delete(dto.getId())).withRel("excluir treino"))
                 .add(linkTo(methodOn(TreinoResource.class).ativar(dto.getId())).withRel("ativar treino"))
                 .add(linkTo(methodOn(TreinoResource.class).inativar(dto.getId())).withRel("inativar treino"))
                 .add(linkTo(methodOn(AlunoResource.class).aluno(dto.getAlunoId())).withRel("aluno"))

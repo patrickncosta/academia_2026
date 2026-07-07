@@ -1,6 +1,7 @@
 package br.ifmg.academia_2026.entities;
 
 import br.ifmg.academia_2026.constants.StatusTreino;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -50,7 +51,7 @@ public class Treino {
     @Enumerated(EnumType.STRING)
     private StatusTreino status = StatusTreino.ATIVO;
 
-    @OneToMany(mappedBy = "treino")
+    @OneToMany(mappedBy = "treino", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Exercicio> exercicios = new HashSet<>();
 
     public Treino() {

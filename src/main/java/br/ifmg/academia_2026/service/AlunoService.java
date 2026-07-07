@@ -9,8 +9,10 @@ import br.ifmg.academia_2026.resources.AlunoResource;
 import br.ifmg.academia_2026.resources.MatriculaResource;
 import br.ifmg.academia_2026.resources.TreinoResource;
 import br.ifmg.academia_2026.service.exception.CpfJaCadastrado;
+import br.ifmg.academia_2026.service.exception.ErroNoBancoDeDados;
 import br.ifmg.academia_2026.service.exception.RegistroNaoEncontrado;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -68,8 +70,12 @@ public class AlunoService {
     @Transactional
     public void delete(Long id) {
         Aluno entity = getEntity(id);
-        entity.setStatus(StatusAluno.INATIVO);
-        alunoRepository.save(entity);
+        try {
+            alunoRepository.delete(entity);
+            alunoRepository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new ErroNoBancoDeDados("Nao foi possivel excluir o aluno porque existem registros vinculados");
+        }
     }
 
     @Transactional
@@ -105,7 +111,7 @@ public class AlunoService {
                 .add(linkTo(methodOn(AlunoResource.class).aluno(dto.getId())).withSelfRel())
                 .add(linkTo(methodOn(AlunoResource.class).alunos(Pageable.unpaged())).withRel("todos os alunos"))
                 .add(linkTo(methodOn(AlunoResource.class).update(dto.getId(), null)).withRel("atualizar aluno"))
-                .add(linkTo(methodOn(AlunoResource.class).delete(dto.getId())).withRel("inativar aluno"))
+                .add(linkTo(methodOn(AlunoResource.class).delete(dto.getId())).withRel("excluir aluno"))
                 .add(linkTo(methodOn(AlunoResource.class).ativar(dto.getId())).withRel("ativar aluno"))
                 .add(linkTo(methodOn(AlunoResource.class).inativar(dto.getId())).withRel("inativar aluno"))
                 .add(linkTo(methodOn(MatriculaResource.class).matriculaPorAluno(dto.getId())).withRel("matricula do aluno"))

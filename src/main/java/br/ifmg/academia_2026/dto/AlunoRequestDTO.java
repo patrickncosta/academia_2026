@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
-import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
 
@@ -19,7 +18,6 @@ public class AlunoRequestDTO {
 
     @Schema(example = "12345678909")
     @NotBlank(message = "cpf e obrigatorio")
-    @CPF(message = "cpf invalido")
     private String cpf;
 
     @Schema(example = "joao@email.com")

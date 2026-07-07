@@ -35,8 +35,8 @@ $env:DB_PASSWORD="root"
 $env:DB_URL="jdbc:mysql://localhost:3306/academia?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&useTimezone=true&serverTimezone=UTC"
 ```
 
-As tabelas sao criadas pelo Flyway em `src/main/resources/db/migration`.
-A classe `SeedConfig` insere dados iniciais quando o projeto sobe fora do perfil `test`.
+As tabelas e os dados iniciais sao criados pelo Flyway em `src/main/resources/db/migration`.
+O arquivo `V3__inserindo_dados_iniciais.sql` insere usuarios, roles, alunos, planos, matricula, treino e exercicios iniciais.
 
 ## Como rodar
 
@@ -175,13 +175,13 @@ As senhas sao gravadas com BCrypt. O token possui as roles no claim `authorities
 
 ## HATEOAS
 
-Os retornos principais possuem links como:
+Os retornos principais possuem links para navegacao, como:
 
 - `self`
-- listagem geral
+- listagem geral do recurso
 - atualizar
-- deletar ou inativar
-- ativar/inativar quando existir
+- deletar, inativar ou cancelar
+- ativar ou inativar quando existir
 - links relacionados, como aluno -> matricula/treinos e treino -> exercicios
 
 ## Estrutura

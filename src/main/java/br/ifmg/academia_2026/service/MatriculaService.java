@@ -14,9 +14,11 @@ import br.ifmg.academia_2026.repositories.PlanoRepository;
 import br.ifmg.academia_2026.resources.AlunoResource;
 import br.ifmg.academia_2026.resources.MatriculaResource;
 import br.ifmg.academia_2026.resources.PlanoResource;
+import br.ifmg.academia_2026.service.exception.ErroNoBancoDeDados;
 import br.ifmg.academia_2026.service.exception.NegocioException;
 import br.ifmg.academia_2026.service.exception.RegistroNaoEncontrado;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -77,8 +79,12 @@ public class MatriculaService {
     @Transactional
     public void delete(Long id) {
         Matricula entity = getEntity(id);
-        entity.setStatus(StatusMatricula.CANCELADA);
-        matriculaRepository.save(entity);
+        try {
+            matriculaRepository.delete(entity);
+            matriculaRepository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new ErroNoBancoDeDados("Nao foi possivel excluir a matricula porque existem registros vinculados");
+        }
     }
 
     @Transactional
@@ -126,7 +132,7 @@ public class MatriculaService {
                 .add(linkTo(methodOn(MatriculaResource.class).matricula(dto.getId())).withSelfRel())
                 .add(linkTo(methodOn(MatriculaResource.class).matriculas(Pageable.unpaged())).withRel("todas as matriculas"))
                 .add(linkTo(methodOn(MatriculaResource.class).update(dto.getId(), null)).withRel("atualizar matricula"))
-                .add(linkTo(methodOn(MatriculaResource.class).delete(dto.getId())).withRel("cancelar matricula"))
+                .add(linkTo(methodOn(MatriculaResource.class).delete(dto.getId())).withRel("excluir matricula"))
                 .add(linkTo(methodOn(MatriculaResource.class).cancelar(dto.getId())).withRel("cancelar matricula"))
                 .add(linkTo(methodOn(AlunoResource.class).aluno(dto.getAlunoId())).withRel("aluno"))
                 .add(linkTo(methodOn(PlanoResource.class).plano(dto.getPlanoId())).withRel("plano"));

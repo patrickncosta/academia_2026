@@ -1,12 +1,13 @@
 package br.ifmg.academia_2026.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import org.springframework.hateoas.RepresentationModel;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LoginResponseDTO {
+public class LoginResponseDTO extends RepresentationModel<LoginResponseDTO> {
 
     @Schema(example = "eyJhbGciOiJIUzI1NiJ9...")
     private String accessToken;

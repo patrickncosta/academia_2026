@@ -1,6 +1,7 @@
 package br.ifmg.academia_2026.entities;
 
 import br.ifmg.academia_2026.constants.StatusAluno;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -45,10 +46,10 @@ public class Aluno {
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private Instant atualizadoEm;
 
-    @OneToOne(mappedBy = "aluno")
+    @OneToOne(mappedBy = "aluno", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Matricula matricula;
 
-    @OneToMany(mappedBy = "aluno")
+    @OneToMany(mappedBy = "aluno", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Treino> treinos = new HashSet<>();
 
     public Aluno() {

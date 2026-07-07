@@ -1,6 +1,7 @@
 package br.ifmg.academia_2026.entities;
 
 import br.ifmg.academia_2026.constants.StatusPlano;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -43,7 +44,7 @@ public class Plano {
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private Instant atualizadoEm;
 
-    @OneToMany(mappedBy = "plano")
+    @OneToMany(mappedBy = "plano", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Matricula> matriculas = new HashSet<>();
 
     public Plano() {
